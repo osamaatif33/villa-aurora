@@ -50,6 +50,14 @@ export default function App() {
     return () => window.clearTimeout(id)
   }, [])
 
+  // Review hook: lets a screenshot script pin an exact tour stop.
+  useEffect(() => {
+    ;(window as any).__setProgress = (p: number) => {
+      scrollProgress.current = p
+      setProgress(p)
+    }
+  }, [])
+
   const onJumpTo = useCallback(
     (target: number) => {
       const el = scrollProxy.current
