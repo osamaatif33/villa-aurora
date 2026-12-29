@@ -35,7 +35,7 @@ function SceneSetup() {
       scene.environmentIntensity = 0.85
       scene.background = hdr
       scene.backgroundIntensity = 0.95
-      scene.backgroundBlurriness = 0.4
+      scene.backgroundBlurriness = 0
     })
     return () => {
       cancelled = true
