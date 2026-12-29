@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Scene3D } from './components/Scene3D'
 import { OverlayHUD } from './components/OverlayHUD'
+import { Loader } from './components/Loader'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -36,18 +37,31 @@ export default function App() {
     }
   }, [reducedMotion])
 
+  // Deep link straight to a stop, e.g. /#p=0.62 (used for review screenshots).
+  useEffect(() => {
+    const match = window.location.hash.match(/p=([0-9.]+)/)
+    if (!match) return
+    const target = Math.max(0, Math.min(1, parseFloat(match[1])))
+    const id = window.setTimeout(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      window.scrollTo({ top: target * max, behavior: 'auto' })
+      ScrollTrigger.refresh()
+    }, 300)
+    return () => window.clearTimeout(id)
+  }, [])
+
   const onJumpTo = useCallback(
     (target: number) => {
       const el = scrollProxy.current
       if (!el) return
-      const maxScroll = el.offsetHeight - window.innerHeight
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
       const y = Math.max(0, Math.min(1, target)) * maxScroll
       window.scrollTo({
         top: y,
         behavior: reducedMotion ? 'auto' : 'smooth',
       })
     },
-    [reducedMotion]
+    [reducedMotion],
   )
 
   return (
@@ -55,6 +69,7 @@ export default function App() {
       <Scene3D scrollProgress={scrollProgress} />
       <OverlayHUD progress={progress} onJumpTo={onJumpTo} reducedMotion={reducedMotion} />
       <div ref={scrollProxy} className="relative z-0" style={{ height: '600vh' }} aria-hidden />
+      <Loader />
     </div>
   )
 }
