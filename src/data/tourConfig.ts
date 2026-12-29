@@ -21,7 +21,7 @@ export const cameraPath: CameraKeyframe[] = [
 
   // living room: sofa, coffee table, armchair, TV wall
   { progress: 0.26, position: [-1.6, 1.62, 4.6], lookAt: [-5.0, 1.25, 3.4], fov: 54 },
-  { progress: 0.31, position: [-3.4, 1.62, 4.9], lookAt: [-6.4, 1.05, 2.4], fov: 52 },
+  { progress: 0.31, position: [-2.2, 1.66, 2.3], lookAt: [-6.3, 1.08, 4.7], fov: 55 },
   { progress: 0.37, position: [-6.6, 1.62, 4.7], lookAt: [-5.2, 1.0, 0.9], fov: 50 },
 
   // kitchen
