@@ -69,15 +69,15 @@ function Lights() {
       />
       <directionalLight position={[-14, 8, -12]} intensity={0.45} color="#b9cbe6" />
       {/* warm interior practicals */}
-      <pointLight position={[-5.4, 2.45, 3.4]} intensity={7} color="#ffdcbb" distance={9} decay={2} />
-      <pointLight position={[-8.2, 1.5, 4.6]} intensity={4} color="#ffcf9a" distance={4} decay={2} />
-      <pointLight position={[3.2, 2.45, 4.6]} intensity={9} color="#ffe0bb" distance={8} decay={2} />
-      <pointLight position={[5.4, 2.45, 1.2]} intensity={7} color="#ffe0bb" distance={7} decay={2} />
-      <pointLight position={[-5.4, 2.45, -3.2]} intensity={8} color="#ffd6b0" distance={9} decay={2} />
-      <pointLight position={[-7.9, 1.4, -5.0]} intensity={4} color="#ffcf9a" distance={4} decay={2} />
-      <pointLight position={[0, 2.45, -3.8]} intensity={6} color="#e8f2ff" distance={7} decay={2} />
-      <pointLight position={[5.4, 2.45, -3.2]} intensity={8} color="#ffe8c8" distance={9} decay={2} />
-      <pointLight position={[0, 2.5, 4.6]} intensity={5} color="#ffe0b8" distance={7} decay={2} />
+      <pointLight position={[-5.4, 2.1, 3.4]} intensity={6} color="#ffdcbb" distance={9} decay={2} />
+      <pointLight position={[-8.2, 1.5, 4.6]} intensity={3} color="#ffcf9a" distance={4} decay={2} />
+      <pointLight position={[3.2, 2.1, 4.6]} intensity={5} color="#ffe6cc" distance={8} decay={2} />
+      <pointLight position={[5.4, 2.1, 1.2]} intensity={4} color="#ffe6cc" distance={7} decay={2} />
+      <pointLight position={[-5.4, 2.1, -3.2]} intensity={5} color="#ffe0c4" distance={9} decay={2} />
+      <pointLight position={[-7.9, 1.4, -5.0]} intensity={3} color="#ffcf9a" distance={4} decay={2} />
+      <pointLight position={[0, 2.1, -3.8]} intensity={4} color="#eef4ff" distance={7} decay={2} />
+      <pointLight position={[5.4, 2.1, -3.2]} intensity={5} color="#fff0da" distance={9} decay={2} />
+      <pointLight position={[0, 2.1, 4.6]} intensity={4} color="#ffe8cc" distance={7} decay={2} />
     </>
   )
 }

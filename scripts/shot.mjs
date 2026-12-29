@@ -50,10 +50,13 @@ await new Promise((r) => setTimeout(r, 2500))
 
 for (const p of stops) {
   await page.evaluate((prog) => {
-    const max = document.documentElement.scrollHeight - window.innerHeight
-    window.scrollTo({ top: prog * max, behavior: 'auto' })
+    if (window.__setProgress) window.__setProgress(prog)
+    else {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      window.scrollTo({ top: prog * max, behavior: 'auto' })
+    }
   }, p)
-  await new Promise((r) => setTimeout(r, 3000))
+  await new Promise((r) => setTimeout(r, 2500))
   const file = `${outDir}/${label}-${String(p).replace('.', '_')}.png`
   await page.screenshot({ path: file })
   console.log('saved', file)

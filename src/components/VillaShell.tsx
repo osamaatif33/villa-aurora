@@ -80,7 +80,7 @@ function Roof({ scrollProgress }: { scrollProgress: { current: number } }) {
   const trimMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#cfc8bb', roughness: 0.9 }), [])
   return (
     <group ref={group}>
-      <mesh position={[0, 2.98, 0]} castShadow receiveShadow>
+      <mesh position={[0, 3.1, 0]} castShadow receiveShadow>
         <boxGeometry args={[18.4, 0.2, 12.4]} />
         <primitive object={roofMat} attach="material" />
       </mesh>
@@ -128,6 +128,10 @@ export function VillaShell({ scrollProgress }: { scrollProgress: { current: numb
   )
   const frameMat = useMemo(
     () => new THREE.MeshStandardMaterial({ color: '#2f3134', roughness: 0.45, metalness: 0.35 }),
+    [],
+  )
+  const ceilingMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: '#f7f7f4', roughness: 1, metalness: 0, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.42 }),
     [],
   )
   const skirtMat = useMemo(
@@ -248,7 +252,6 @@ export function VillaShell({ scrollProgress }: { scrollProgress: { current: numb
         .map((room) => {
           const w = room.x[1] - room.x[0]
           const d = room.z[1] - room.z[0]
-          const mat = getSurfaceMaterial('plaster', w / 2, d / 2)
           return (
             <mesh
               key={`c-${room.id}`}
@@ -257,7 +260,7 @@ export function VillaShell({ scrollProgress }: { scrollProgress: { current: numb
               receiveShadow
             >
               <planeGeometry args={[w, d]} />
-              <primitive object={mat} attach="material" />
+              <primitive object={ceilingMat} attach="material" />
             </mesh>
           )
         })}
